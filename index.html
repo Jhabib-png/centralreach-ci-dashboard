@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CentralReach | Competitive Intelligence Strategic Plan</title>
+<meta name="description" content="A competitive intelligence strategic plan for CentralReach in the ABA and IDD software market.">
+<style>
+:root{
+  --bg:#130f19;
+  --bg2:#191321;
+  --surface:#211a2b;
+  --surface2:#2a2034;
+  --surface3:#33263e;
+  --line:rgba(246,220,237,.13);
+  --ink:#fbf3f8;
+  --muted:#c0b2c1;
+  --soft:#95889a;
+  --pink:#f3a6ca;
+  --pink2:#ec7fb3;
+  --rose:#bd7199;
+  --lav:#c9b7f2;
+  --mint:#a8ddd2;
+  --gold:#e6c38e;
+  --shadow:0 24px 80px rgba(0,0,0,.28);
+  --radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;color:var(--ink);background:
+  radial-gradient(ellipse at 85% 4%,rgba(142,73,116,.18),transparent 34rem),
+  radial-gradient(ellipse at 5% 38%,rgba(89,67,132,.13),transparent 30rem),
+  var(--bg);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.55;letter-spacing:-.01em;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a{color:var(--pink)}
+::selection{background:rgba(243,166,202,.3);color:#fff}
+#scrollProgress{position:fixed;top:0;left:0;width:0;height:3px;z-index:1000;background:linear-gradient(90deg,var(--pink2),var(--lav),var(--mint))}
+.topbar{
+  position:sticky;top:0;z-index:90;
+  background:rgba(19,15,25,.82);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.topbarInner{max-width:1440px;margin:auto;padding:12px 28px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;white-space:nowrap;letter-spacing:-.03em}
+.brandIcon{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#ef9fc3,#a88bd7);color:#25162b;font-size:11px;font-weight:1000;box-shadow:0 6px 22px rgba(236,127,179,.22)}
+.topnav{display:flex;gap:3px;overflow:auto;flex:1;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:10px;font-weight:850;padding:8px 10px;border-radius:999px}
+.topnav a:hover,.topnav a.active{color:var(--ink);background:rgba(243,166,202,.12)}
+.topActions{display:flex;gap:7px}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink);border-radius:999px;padding:9px 13px;font-size:10px;font-weight:900;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(243,166,202,.6)}
+.btn.hot{background:linear-gradient(120deg,#ed9fc1,#c7a9e8);color:#241525;border:0}
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding:0 28px}
+.sidebar{position:sticky;top:78px;height:calc(100vh - 90px);padding:30px 0 24px;display:flex;flex-direction:column;justify-content:space-between}
+.sideLabel{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--pink);font-weight:1000;margin-bottom:15px}
+.sideLinks{display:grid;gap:5px}
+.sideLinks a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--soft);font-size:11px;padding:9px 10px;border-radius:13px;transition:.2s}
+.sideLinks a span{font-size:9px;color:#6e6174;font-weight:950}
+.sideLinks a:hover,.sideLinks a.active{background:rgba(243,166,202,.10);color:var(--ink)}
+.sideLinks a.active span{color:var(--pink)}
+.sideFoot{border-top:1px solid var(--line);padding-top:16px;color:var(--soft);font-size:10px}
+.sideFoot strong{display:block;color:var(--pink);font-size:11px;margin-bottom:4px}
+main{min-width:0}
+.hero{padding:76px 0 60px}
+.kicker{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--pink);font-weight:1000;display:flex;align-items:center;gap:10px}
+.formalTitle{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--lav);font-weight:950;margin-top:17px;max-width:680px}
+.kicker:before{content:"";width:24px;height:1px;background:var(--pink)}
+.heroGrid{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:center}
+h1{font-size:clamp(48px,6.2vw,82px);line-height:.94;letter-spacing:-.075em;margin:18px 0 22px;max-width:900px}
+h1 em{font-style:normal;color:var(--pink)}
+.heroSub{font-size:clamp(16px,1.7vw,21px);color:#d3c6d4;max-width:710px;margin:0}
+.heroMeta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.metaPill{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:8px 11px;border-radius:999px;font-size:9px;color:var(--muted);font-weight:800}
+.metaPill b{color:var(--pink);margin-right:5px}
+.heroArt{
+  min-height:390px;position:relative;border-radius:34px;overflow:hidden;
+  background:
+   radial-gradient(circle at 50% 48%,rgba(241,160,197,.18),transparent 38%),
+   radial-gradient(circle at 76% 18%,rgba(180,151,225,.22),transparent 42%),
+   linear-gradient(145deg,#2a1c36,#1a1528 75%);
+  border:1px solid rgba(243,166,202,.2);box-shadow:var(--shadow)
+}
+.heroArt:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) .7px,transparent .7px);background-size:18px 18px;opacity:.16}
+.heroArt svg{position:absolute;inset:0;width:100%;height:100%}
+.heroStamp{position:absolute;left:24px;bottom:22px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:900}
+.heroStamp b{color:var(--pink)}
+.heroQuestion{margin-top:42px;padding:24px 28px;border-left:3px solid var(--pink);background:linear-gradient(90deg,rgba(243,166,202,.10),transparent);border-radius:0 18px 18px 0}
+.heroQuestion span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.17em;color:var(--pink);font-weight:1000;margin-bottom:7px}
+.heroQuestion p{font-size:clamp(19px,2.5vw,29px);line-height:1.2;letter-spacing:-.04em;margin:0;max-width:950px;font-weight:800}
+.section{padding:72px 0;border-top:1px solid var(--line)}
+.sectionHead{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;margin-bottom:30px;align-items:start}
+.sectionNum{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);font-weight:1000;padding-top:8px}
+.sectionHead h2{font-size:clamp(34px,4.5vw,58px);letter-spacing:-.065em;line-height:.98;margin:0 0 13px}
+.sectionHead p{color:var(--muted);font-size:14px;max-width:800px;margin:0}
+.pink{color:var(--pink)}
+.lav{color:var(--lav)}
+.mint{color:var(--mint)}
+.smallcaps{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:var(--pink);font-weight:1000}
+.muted{color:var(--muted)}
+.card{background:linear-gradient(145deg,rgba(49,37,60,.96),rgba(31,25,42,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 35px rgba(0,0,0,.12)}
+.cardPad{padding:25px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.statement{font-size:clamp(26px,3vw,41px);line-height:1.08;letter-spacing:-.05em;font-weight:850;margin:9px 0 13px}
+.copy{font-size:12px;color:var(--muted);line-height:1.65}
+.pinkRule{height:1px;background:linear-gradient(90deg,var(--pink),transparent);margin:17px 0}
+.tabRow{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);padding:9px 13px;border-radius:999px;font-size:10px;font-weight:900;transition:.2s}
+.tab:hover{border-color:rgba(243,166,202,.45);color:var(--ink)}
+.tab.active{background:var(--pink);color:#271629;border-color:var(--pink)}
+.tabPanel{display:none;animation:rise .3s ease}
+.tabPanel.active{display:block}
+@keyframes rise{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
+.lensPanel{min-height:200px;display:grid;grid-template-columns:125px 1fr;gap:20px;align-items:start}
+.lensIcon{width:108px;height:108px;border-radius:32px;display:grid;place-items:center;font-size:30px;color:#29182c;background:linear-gradient(145deg,#f2b2d0,#c4b2f1);box-shadow:0 12px 34px rgba(223,142,187,.17)}
+.lensPanel h3{font-size:26px;letter-spacing:-.045em;margin:0 0 8px}
+.lensPanel p{font-size:13px;color:var(--muted);margin:0;max-width:730px}
+.lensTake{margin-top:13px;padding:12px 14px;border-radius:14px;background:rgba(243,166,202,.09);color:#e9dce8;font-size:11px}
+.lensTake b{color:var(--pink)}
+.swotInteractive{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swotPick{border:1px solid var(--line);border-radius:19px;padding:18px;background:rgba(255,255,255,.025);text-align:left;color:var(--ink);min-height:140px;transition:.22s}
+.swotPick:hover,.swotPick.active{transform:translateY(-2px);border-color:rgba(243,166,202,.55);background:linear-gradient(145deg,rgba(243,166,202,.12),rgba(201,183,242,.07))}
+.swotPick .swotLetter{font-size:10px;letter-spacing:.16em;color:var(--pink);font-weight:1000}
+.swotPick b{display:block;font-size:18px;letter-spacing:-.04em;margin:5px 0}
+.swotPick span{font-size:10px;color:var(--muted)}
+.swotDetail{margin-top:11px;padding:15px 17px;border-radius:15px;background:rgba(201,183,242,.08);border:1px solid rgba(201,183,242,.15);font-size:11px;color:#ded2e6;min-height:58px}
+.flowWrap{padding:24px}
+.flowSteps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative}
+.flowSteps:before{content:"";position:absolute;left:9%;right:9%;top:27px;height:1px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--mint));opacity:.65}
+.flowStep{position:relative;text-align:center;border:0;background:none;color:var(--muted);padding:0 4px}
+.flowCircle{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#30243a;border:1px solid rgba(243,166,202,.3);color:var(--pink);font-size:12px;font-weight:1000;transition:.25s}
+.flowStep b{display:block;font-size:11px;color:var(--ink)}
+.flowStep small{display:block;font-size:9px;color:var(--soft);margin-top:3px}
+.flowStep.active .flowCircle,.flowStep:hover .flowCircle{background:linear-gradient(145deg,var(--pink),var(--lav));color:#27182b;transform:translateY(-3px);box-shadow:0 8px 24px rgba(243,166,202,.18)}
+.flowDetail{margin-top:22px;padding:16px 18px;border-radius:17px;background:rgba(243,166,202,.08);border:1px solid rgba(243,166,202,.16);font-size:12px;color:#e6d9e6;min-height:60px}
+.flowDetail strong{color:var(--pink)}
+.insightCard{padding:22px;position:relative;overflow:hidden;min-height:195px}
+.insightCard:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-55px;bottom:-65px;background:radial-gradient(circle,rgba(243,166,202,.16),transparent 68%)}
+.insightCard .num{font-size:10px;color:var(--pink);font-weight:1000;letter-spacing:.15em}
+.insightCard h3{font-size:21px;line-height:1.1;letter-spacing:-.04em;margin:13px 0 8px}
+.insightCard p{font-size:11px;color:var(--muted);margin:0;max-width:350px}
+.sourceTag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 8px;color:var(--soft);font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-top:14px}
+.sourceTag:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--pink)}
+.comparison{overflow:hidden}
+.compareHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.compareHead h3{font-size:20px;letter-spacing:-.04em;margin:0}
+.compareBody{padding:18px 22px}
+.competitorTabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.compTab{font-size:9px;font-weight:900;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:transparent}
+.compTab.active{color:#281729;background:var(--pink);border-color:var(--pink)}
+.compDetail{display:grid;grid-template-columns:.7fr 1.3fr;gap:20px;align-items:start}
+.compBrand{font-size:27px;letter-spacing:-.05em;font-weight:900}
+.compLabel{font-size:9px;color:var(--pink);letter-spacing:.12em;text-transform:uppercase;font-weight:1000}
+.compDetail p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.caveat{font-size:10px;color:#b9a9ba;padding:11px 13px;background:rgba(255,255,255,.035);border-radius:12px;margin-top:17px}
+.forceTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.forceTab{padding:15px;border-radius:17px;border:1px solid var(--line);background:rgba(255,255,255,.025);text-align:left;color:var(--muted)}
+.forceTab.active{border-color:rgba(243,166,202,.55);background:rgba(243,166,202,.1);color:var(--ink)}
+.forceTab b{display:block;font-size:12px;color:var(--ink)}
+.forceTab span{font-size:9px}
+.forcePanel{margin-top:12px;padding:21px;border-radius:20px;background:linear-gradient(145deg,#32243d,#211a2b);border:1px solid var(--line);min-height:190px}
+.forcePanel h3{font-size:24px;letter-spacing:-.04em;margin:0 0 8px}
+.forcePanel p{font-size:12px;color:var(--muted);margin:0;max-width:780px}
+.signalList{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.signal{padding:7px 10px;border-radius:999px;background:rgba(201,183,242,.1);border:1px solid rgba(201,183,242,.16);font-size:9px;color:#dfd4f1}
+.asiaFeature{
+  position:relative;overflow:hidden;border-radius:34px;
+  background:
+    radial-gradient(circle at 82% 22%,rgba(243,166,202,.2),transparent 22rem),
+    radial-gradient(circle at 13% 85%,rgba(201,183,242,.18),transparent 25rem),
+    linear-gradient(135deg,#30213d,#21192e 70%,#1b1828);
+  border:1px solid rgba(243,166,202,.22);box-shadow:var(--shadow)
+}
+.asiaFeature:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px}
+.asiaTop{position:relative;padding:30px 32px 22px;display:grid;grid-template-columns:1fr .9fr;gap:24px}
+.asiaTop h3{font-size:clamp(32px,4.2vw,54px);line-height:.98;letter-spacing:-.06em;margin:9px 0 13px;max-width:650px}
+.asiaTop p{font-size:12px;color:#d2c4d4;max-width:600px}
+.asiaBadge{display:inline-block;padding:6px 9px;border-radius:999px;background:rgba(243,166,202,.13);color:var(--pink);font-size:8px;letter-spacing:.13em;text-transform:uppercase;font-weight:1000}
+.journeyVisual{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;align-content:center;padding:14px}
+.journeyNode{width:92px;height:92px;border-radius:50%;border:1px solid rgba(243,166,202,.28);background:rgba(255,255,255,.04);color:#f4eaf1;display:grid;place-items:center;text-align:center;padding:10px;font-size:9px;font-weight:900;transition:.25s}
+.journeyNode.active,.journeyNode:hover{background:linear-gradient(145deg,var(--pink),var(--lav));color:#27182c;transform:scale(1.06);box-shadow:0 8px 30px rgba(243,166,202,.18)}
+.journeyArrow{color:var(--pink);font-size:15px}
+.journeyInfo{position:relative;margin:0 32px 25px;padding:14px 17px;border-radius:16px;background:rgba(9,7,15,.28);border:1px solid rgba(255,255,255,.09);color:#e7dce7;font-size:11px;min-height:49px}
+.asiaBottom{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.12)}
+.asiaBottom div{padding:18px 21px}
+.asiaBottom div+div{border-left:1px solid rgba(255,255,255,.12)}
+.asiaBottom b{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:var(--pink)}
+.asiaBottom span{display:block;font-size:10px;color:#c9bdce;margin-top:5px}
+.scenarioLayout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px}
+.scenarioPicker{display:grid;gap:8px}
+.scenarioPick{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);padding:17px;border-radius:18px;text-align:left}
+.scenarioPick.active{background:linear-gradient(120deg,rgba(243,166,202,.18),rgba(201,183,242,.1));border-color:rgba(243,166,202,.45);color:var(--ink)}
+.scenarioPick b{display:block;font-size:12px;color:var(--ink)}
+.scenarioPick small{font-size:9px;color:var(--pink)}
+.scenarioContent{padding:25px;min-height:350px}
+.scenarioContent h3{font-size:32px;letter-spacing:-.05em;line-height:1.05;margin:5px 0 10px}
+.scenarioContent p{font-size:12px;color:var(--muted);max-width:850px}
+.scenarioMeta{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.scenarioMeta div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:15px;padding:13px}
+.scenarioMeta b{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.scenarioMeta span{display:block;font-size:10px;color:#d1c4d2;margin-top:5px}
+.priorityStack{display:grid;gap:10px}
+.priority{
+  display:grid;grid-template-columns:70px 1fr 160px;gap:16px;align-items:center;
+  padding:18px 21px;border-radius:22px;background:linear-gradient(110deg,rgba(48,35,59,.95),rgba(31,25,42,.95));
+  border:1px solid var(--line);transition:.2s
+}
+.priority:hover{border-color:rgba(243,166,202,.4);transform:translateX(3px)}
+.priorityNum{font-size:36px;letter-spacing:-.07em;color:var(--pink);font-weight:950}
+.priority h3{font-size:19px;letter-spacing:-.04em;margin:0 0 5px}
+.priority p{font-size:11px;color:var(--muted);margin:0}
+.priorityMeta{text-align:right}
+.priorityMeta span{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:var(--pink);font-weight:1000}
+.priorityMeta b{font-size:11px}
+.expandBtn{border:0;background:none;color:var(--pink);font-size:9px;font-weight:1000;padding:8px 0 0}
+.priorityMore{display:none;grid-column:2/4;border-top:1px solid var(--line);padding-top:13px;margin-top:2px;grid-template-columns:repeat(3,1fr);gap:12px}
+.priorityMore.show{display:grid}
+.priorityMore div{font-size:10px;color:var(--muted)}
+.priorityMore b{display:block;color:var(--lav);font-size:8px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.roadmapWrap{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.phaseBtn{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#2b2035,#211a2b);color:var(--ink);padding:20px;text-align:left;min-height:175px;transition:.2s}
+.phaseBtn.active,.phaseBtn:hover{border-color:rgba(243,166,202,.55);background:linear-gradient(145deg,#3a2944,#241b30);transform:translateY(-3px)}
+.phaseBtn .phaseNo{font-size:9px;color:var(--pink);letter-spacing:.14em;text-transform:uppercase;font-weight:1000}
+.phaseBtn h3{font-size:22px;letter-spacing:-.045em;margin:7px 0}
+.phaseBtn p{font-size:10px;color:var(--muted);margin:0}
+.phaseDetail{margin-top:12px;padding:20px 22px;border-radius:20px;background:rgba(243,166,202,.075);border:1px solid rgba(243,166,202,.18);min-height:120px}
+.phaseDetail h4{margin:0 0 8px;color:var(--pink);font-size:13px}
+.phaseDetail ul{margin:0;padding-left:17px;columns:2}
+.phaseDetail li{font-size:10px;color:#d7cbd8;padding:3px 10px 3px 0}
+.kpiSection{margin-top:28px}
+.kpiGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.kpiBtn{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:17px;color:var(--ink);padding:13px;text-align:left;transition:.2s}
+.kpiBtn:hover,.kpiBtn.active{border-color:rgba(243,166,202,.5);background:rgba(243,166,202,.09)}
+.kpiBtn b{display:block;font-size:10px}
+.kpiBtn span{font-size:8px;color:var(--soft)}
+.kpiDetail{padding:13px 16px;margin-top:10px;border-radius:14px;background:rgba(201,183,242,.08);color:#d8cce4;font-size:11px;min-height:43px}
+.decisionMatrix{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.matrixCell{padding:19px;border-radius:19px;border:1px solid var(--line);background:rgba(255,255,255,.025);min-height:150px}
+.matrixCell h4{font-size:15px;letter-spacing:-.03em;margin:6px 0}
+.matrixCell p{font-size:10px;color:var(--muted);margin:0}
+.matrixCell .tag{font-size:8px;color:var(--pink);font-weight:1000;letter-spacing:.12em;text-transform:uppercase}
+.matrixCell:nth-child(1){background:linear-gradient(145deg,rgba(243,166,202,.13),rgba(255,255,255,.02))}
+.matrixCell:nth-child(2){background:linear-gradient(145deg,rgba(201,183,242,.12),rgba(255,255,255,.02))}
+.matrixCell:nth-child(3){background:linear-gradient(145deg,rgba(168,221,210,.09),rgba(255,255,255,.02))}
+.matrixCell:nth-child(4){background:linear-gradient(145deg,rgba(230,195,142,.09),rgba(255,255,255,.02))}
+.aiCompare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.aiPanel{padding:22px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.aiPanel h3{font-size:19px;letter-spacing:-.04em;margin:7px 0}
+.aiPanel p{font-size:11px;color:var(--muted)}
+
+.guardrailGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.guardrailBtn{border:1px solid var(--line);border-radius:15px;padding:13px;background:rgba(255,255,255,.025);color:var(--ink);text-align:left}
+.guardrailBtn.active,.guardrailBtn:hover{border-color:rgba(243,166,202,.5);background:rgba(243,166,202,.09)}
+.guardrailBtn b{display:block;font-size:10px}
+.guardrailBtn span{font-size:8px;color:var(--soft)}
+.guardrailDetail{margin-top:9px;border-radius:14px;padding:13px 15px;background:rgba(201,183,242,.08);font-size:10px;color:#ded2e6;min-height:42px}
+.aiToggle{display:flex;gap:6px;margin-bottom:14px}
+.aiToggle button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 10px;border-radius:999px;font-size:9px;font-weight:900}
+.aiToggle button.active{background:var(--pink);color:#27182c;border-color:var(--pink)}
+.aiText{display:none}.aiText.active{display:block}
+.sourcesGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sourceItem{padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);font-size:10px;color:var(--muted)}
+.sourceItem b{display:block;color:var(--ink);font-size:11px;margin-bottom:3px}
+.sourceItem a{color:var(--pink);font-size:9px}
+.sourceNote{font-size:9px;color:var(--soft);margin-top:12px}
+.evidenceGrid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px}
+.evidencePick{display:grid;gap:7px}
+.evidencePick button{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);border-radius:14px;padding:12px;text-align:left;font-size:10px;font-weight:900}
+.evidencePick button.active{border-color:rgba(243,166,202,.5);background:rgba(243,166,202,.1);color:var(--ink)}
+.evidencePick button span{display:block;font-size:8px;color:var(--pink);margin-top:3px;text-transform:uppercase;letter-spacing:.1em}
+.evidenceRead{border:1px solid var(--line);border-radius:20px;padding:21px;background:linear-gradient(145deg,#30233b,#211a2b);min-height:190px}
+.evidenceRead h3{font-size:22px;letter-spacing:-.04em;margin:5px 0 8px}
+.evidenceRead p{font-size:11px;color:var(--muted);margin:0;max-width:780px}
+.evidenceRead .confidence{display:inline-flex;padding:5px 8px;border-radius:999px;background:rgba(168,221,210,.1);border:1px solid rgba(168,221,210,.2);color:var(--mint);font-size:8px;font-weight:1000;text-transform:uppercase;letter-spacing:.1em;margin-top:13px}
+.refList{display:grid;gap:10px}
+.refItem{padding:15px 17px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);font-size:10px;color:var(--muted);line-height:1.6}
+.refItem b{color:var(--ink)}
+.refItem a{color:var(--pink);overflow-wrap:anywhere}
+.finalWrap{padding:58px 0 80px}
+.finalCard{position:relative;overflow:hidden;border-radius:34px;padding:34px;background:
+ radial-gradient(circle at 88% 16%,rgba(243,166,202,.22),transparent 23rem),
+ linear-gradient(130deg,#3a2744,#241a31 65%,#1c1728);
+ border:1px solid rgba(243,166,202,.28);box-shadow:var(--shadow)}
+.finalCard:after{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(243,166,202,.14);border-radius:50%;right:-110px;bottom:-200px;box-shadow:0 0 0 35px rgba(243,166,202,.025),0 0 0 70px rgba(243,166,202,.02)}
+.finalCard h2{font-size:clamp(33px,4.6vw,59px);line-height:.99;letter-spacing:-.065em;max-width:930px;margin:12px 0 15px}
+.finalCard p{font-size:13px;color:#d3c5d7;max-width:780px}
+.finalActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:21px;position:relative;z-index:1}
+.footer{padding:0 0 35px;color:var(--soft);font-size:9px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.footer b{color:var(--pink)}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+.modalBack{position:fixed;inset:0;background:rgba(6,4,10,.72);backdrop-filter:blur(8px);z-index:300;display:none;align-items:center;justify-content:center;padding:18px}
+.modalBack.show{display:flex}
+.modal{max-width:620px;width:100%;background:#251c30;border:1px solid rgba(243,166,202,.3);border-radius:26px;padding:26px;box-shadow:var(--shadow)}
+.modalHead{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.modal h3{font-size:25px;letter-spacing:-.04em;margin:0}
+.modal p{font-size:12px;color:var(--muted)}
+.close{border:1px solid var(--line);border-radius:50%;width:31px;height:31px;background:transparent;color:var(--ink);font-size:17px}
+body.executive .analystOnly{display:none!important}
+body.executive .section{padding:48px 0}
+@media(max-width:1120px){
+ .shell{grid-template-columns:1fr}.sidebar{display:none}
+ .heroGrid{grid-template-columns:1fr  .8fr}
+ .topnav{display:none}
+}
+@media(max-width:780px){
+ .topbarInner{padding:10px 14px}.shell{padding:0 15px}
+ .hero{padding:46px 0 42px}
+ .heroGrid,.sectionHead,.grid2,.grid3,.grid4,.asiaTop,.scenarioLayout,.aiCompare,.evidenceGrid{grid-template-columns:1fr}
+ .heroArt{min-height:320px}
+ .section{padding:52px 0}
+ .sectionHead{gap:8px}
+ .lensPanel{grid-template-columns:75px 1fr}
+ .lensIcon{width:68px;height:68px;border-radius:22px;font-size:23px}
+ .flowSteps{grid-template-columns:1fr;gap:8px}
+ .flowSteps:before{display:none}
+ .flowStep{display:flex;align-items:center;gap:12px;text-align:left;padding:5px}
+ .flowCircle{width:38px;height:38px;flex:0 0 38px;margin:0}
+ .flowStep small{display:inline;margin-left:5px}
+ .asiaBottom{grid-template-columns:1fr}
+ .asiaBottom div+div{border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+ .journeyNode{width:77px;height:77px}
+ .priority{grid-template-columns:50px 1fr}
+ .priorityMeta{grid-column:2;text-align:left}
+ .priorityMore{grid-column:1/3;grid-template-columns:1fr}
+ .roadmapWrap{grid-template-columns:1fr}
+ .phaseDetail ul{columns:1}
+ .kpiGrid{grid-template-columns:repeat(2,1fr)}
+ .guardrailGrid{grid-template-columns:repeat(2,1fr)}
+ .sourcesGrid{grid-template-columns:1fr}
+ .evidencePick{grid-template-columns:repeat(2,1fr)}
+ .decisionMatrix{grid-template-columns:1fr}
+ .footer{display:block}
+}
+@media print{
+ body{background:#fff;color:#211629}
+ .topbar,.sidebar,#scrollProgress,.topActions,.tabRow,.competitorTabs,.scenarioPicker,.finalActions{display:none!important}
+ .shell{display:block;padding:0}
+ .hero{padding:25px 0}
+ .heroArt,.asiaFeature,.finalCard{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .section{padding:20px 0;break-inside:avoid}
+ .tabPanel{display:block!important}
+ .reveal{opacity:1;transform:none}
+ .priorityMore{display:grid!important}
+ .sourceItem,.card{break-inside:avoid}
+ @page{size:letter;margin:12mm}
+}
+
+.executiveOnly{display:none}
+body.executive .fullOnly{display:none!important}
+body.executive .executiveOnly{display:block!important}
+body.executive .sidebar{display:none!important}
+body.executive .shell{grid-template-columns:1fr;max-width:1180px}
+body.executive .topnav a:not([href="#top"]){display:none}
+body.executive .hero{padding-bottom:34px}
+body.executive .heroGrid{grid-template-columns:1fr .72fr}
+body.executive .heroQuestion{display:none}
+body.executive .finalWrap{padding-top:34px}
+.execIntro{
+  padding:34px 0 10px;
+}
+.execIntroGrid{
+  display:grid;grid-template-columns:1.25fr .75fr;gap:14px;
+}
+.execLead{
+  border-radius:26px;padding:25px;
+  background:linear-gradient(145deg,rgba(243,166,202,.14),rgba(201,183,242,.07));
+  border:1px solid rgba(243,166,202,.22)
+}
+.execLead h2{font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-.055em;margin:8px 0 11px}
+.execLead p{font-size:12px;color:var(--muted);max-width:720px}
+.execDecision{
+  border:1px solid var(--line);border-radius:26px;padding:23px;
+  background:linear-gradient(145deg,#2d2137,#211a2b)
+}
+.execDecision b{display:block;color:var(--pink);font-size:9px;text-transform:uppercase;letter-spacing:.13em;margin-bottom:8px}
+.execDecision p{font-size:16px;line-height:1.35;margin:0;font-weight:800}
+.execSection{padding:34px 0;border-top:1px solid var(--line)}
+.execSection h3{font-size:clamp(25px,3vw,36px);letter-spacing:-.045em;margin:5px 0 15px}
+.execFindings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.execFinding{
+  min-height:160px;border:1px solid var(--line);border-radius:20px;padding:17px;
+  background:rgba(255,255,255,.025)
+}
+.execFinding span{font-size:9px;color:var(--pink);font-weight:1000;letter-spacing:.12em}
+.execFinding b{display:block;font-size:15px;line-height:1.15;margin:8px 0 6px}
+.execFinding p{font-size:10px;color:var(--muted);margin:0}
+.execAsia{
+  border-radius:26px;padding:24px;
+  background:radial-gradient(circle at 80% 20%,rgba(243,166,202,.18),transparent 18rem),linear-gradient(135deg,#32213e,#21192d);
+  border:1px solid rgba(243,166,202,.23)
+}
+.execAsia h3{margin:6px 0 9px;font-size:30px}
+.execAsia p{font-size:11px;color:#d1c4d3;max-width:760px}
+.execPriorities{display:grid;gap:8px}
+.execPriority{
+  display:grid;grid-template-columns:46px 1fr 150px;gap:12px;align-items:center;
+  padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025)
+}
+.execPriority .n{font-size:25px;color:var(--pink);font-weight:950}
+.execPriority b{font-size:13px}
+.execPriority p{font-size:9px;color:var(--muted);margin:2px 0 0}
+.execPriority .why{font-size:9px;color:var(--lav);text-align:right}
+.execTimeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.execPhase{border:1px solid var(--line);border-radius:18px;padding:16px;background:rgba(255,255,255,.025)}
+.execPhase span{font-size:9px;color:var(--pink);font-weight:1000;letter-spacing:.12em}
+.execPhase b{display:block;font-size:14px;margin:6px 0}
+.execPhase p{font-size:9px;color:var(--muted);margin:0}
+.execCTA{
+  margin-top:16px;padding:17px;border-left:3px solid var(--pink);
+  background:rgba(243,166,202,.06);border-radius:0 16px 16px 0
+}
+.execCTA b{color:var(--pink)}
+@media(max-width:900px){
+ .execIntroGrid,.execFindings,.execTimeline{grid-template-columns:1fr 1fr}
+ .execPriority{grid-template-columns:42px 1fr}.execPriority .why{grid-column:2;text-align:left}
+}
+@media(max-width:620px){
+ .execIntroGrid,.execFindings,.execTimeline{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div id="scrollProgress"></div>
+
+<header class="topbar">
+ <div class="topbarInner">
+  <div class="brand"><div class="brandIcon">CI</div><span>CentralReach <span class="pink">/</span> Strategy</span></div>
+  <nav class="topnav">
+   <a href="#question">Question</a><a href="#perspective">Perspective</a><a href="#findings">Findings</a><a href="#market">Market</a><a href="#asia">Asia signal</a><a href="#future">Future</a><a href="#roadmap">Roadmap</a><a href="#evidence">Evidence</a><a href="#sources">Sources</a>
+  </nav>
+  <div class="topActions">
+   <button class="btn" id="execToggle">Executive view</button>
+   <button class="btn hot" id="printButton">Save as PDF</button>
+  </div>
+ </div>
+</header>
+
+<div class="shell">
+<aside class="sidebar">
+ <div>
+  <div class="sideLabel">Inside the strategy</div>
+  <div class="sideLinks">
+   <a href="#question"><span>01</span> The question</a>
+   <a href="#perspective"><span>02</span> Three perspectives</a>
+   <a href="#findings"><span>03</span> What stood out</a>
+   <a href="#market"><span>04</span> Competitive landscape</a>
+   <a href="#forces"><span>05</span> Outside forces</a>
+   <a href="#asia"><span>06</span> Asia signal</a>
+   <a href="#future"><span>07</span> 2041 scenarios</a>
+   <a href="#roadmap"><span>08</span> Recommendations</a>
+   <a href="#execution"><span>09</span> Implementation</a>
+   <a href="#evidence"><span>10</span> Evidence quality</a>
+   <a href="#sources"><span>11</span> Sources</a>
+  </div>
+ </div>
+ <div class="sideFoot">
+  <strong>Julianne Habib</strong>
+  Competitive Intelligence<br>Rutgers University · Fall 2026
+ </div>
+</aside>
+
+<main>
+<section class="hero" id="top">
+ <div class="heroGrid">
+  <div class="reveal">
+   <div class="kicker">Competitive Intelligence · Strategic Plan</div>
+   <div class="formalTitle">Strengthening CentralReach’s Competitive Position in the ABA Software Market</div>
+   <h1>More features aren't the answer if customers can't <em>get the value.</em></h1>
+   <p class="heroSub">A look at how CentralReach can strengthen its position in the ABA and IDD software market by making its existing capabilities easier to use, more connected, and more meaningful to the people relying on them.</p>
+   <div class="heroMeta">
+    <span class="metaPill"><b>Focus</b> ABA + IDD software</span>
+    <span class="metaPill"><b>Option</b> CI Strategic Plan</span>
+    <span class="metaPill"><b>Prepared by</b> Julianne Habib</span>
+   </div>
+  </div>
+  <div class="heroArt reveal">
+   <svg viewBox="0 0 560 430" role="img" aria-label="A connected ecosystem of clinical, operational and customer perspectives">
+    <defs>
+     <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3a6ca"/><stop offset="1" stop-color="#c9b7f2"/></linearGradient>
+     <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <circle cx="290" cy="195" r="130" fill="none" stroke="rgba(243,166,202,.14)" stroke-width="1"/>
+    <circle cx="290" cy="195" r="95" fill="none" stroke="rgba(201,183,242,.20)" stroke-width="1" stroke-dasharray="4 7"/>
+    <circle cx="290" cy="195" r="58" fill="rgba(243,166,202,.12)" filter="url(#glow)"/>
+    <circle cx="290" cy="195" r="54" fill="#32233d" stroke="url(#g1)" stroke-width="2"/>
+    <text x="290" y="190" fill="#fff4fa" text-anchor="middle" font-size="13" font-weight="900">CUSTOMER</text>
+    <text x="290" y="208" fill="#f3a6ca" text-anchor="middle" font-size="13" font-weight="900">VALUE</text>
+    <g stroke="rgba(243,166,202,.45)" stroke-width="1.5" fill="none">
+     <path d="M290 141 L290 75"/><path d="M343 195 L430 195"/><path d="M290 249 L290 320"/><path d="M237 195 L140 195"/>
+     <path d="M250 157 L190 112"/><path d="M330 157 L390 112"/><path d="M250 233 L190 285"/><path d="M330 233 L390 285"/>
+    </g>
+    <g fill="#2c2038" stroke="rgba(243,166,202,.65)" stroke-width="1.5">
+     <rect x="235" y="34" width="110" height="48" rx="18"/><rect x="416" y="171" width="112" height="48" rx="18"/>
+     <rect x="235" y="313" width="110" height="48" rx="18"/><rect x="31" y="171" width="112" height="48" rx="18"/>
+     <rect x="132" y="75" width="96" height="43" rx="16"/><rect x="354" y="75" width="96" height="43" rx="16"/>
+     <rect x="132" y="273" width="96" height="43" rx="16"/><rect x="354" y="273" width="96" height="43" rx="16"/>
+    </g>
+    <g fill="#f8eaf2" font-size="10" font-weight="800" text-anchor="middle">
+     <text x="290" y="63">CAPABILITY</text><text x="472" y="200">ADOPTION</text><text x="290" y="342">OUTCOMES</text><text x="87" y="200">WORKFLOW</text>
+     <text x="180" y="101">BT VIEW</text><text x="402" y="101">BCBA VIEW</text><text x="180" y="299">BUSINESS</text><text x="402" y="299">FUTURE</text>
+    </g>
+    <g fill="#f3a6ca"><circle cx="290" cy="75" r="4"/><circle cx="430" cy="195" r="4"/><circle cx="290" cy="320" r="4"/><circle cx="140" cy="195" r="4"/></g>
+   </svg>
+   <div class="heroStamp"><b>One platform.</b> Different experiences. One value question.</div>
+  </div>
+ </div>
+ <div class="heroQuestion reveal">
+  <span>The question behind the project</span>
+  <p>How can CentralReach turn underused platform capabilities into a stronger competitive advantage?</p>
+ </div>
+</section>
+
+<section class="executiveOnly execIntro" id="executiveBrief">
+ <div class="execIntroGrid">
+  <div class="execLead">
+   <div class="smallcaps">Executive view</div>
+   <h2>The biggest opportunity is not more features. It is getting more value out of the ones customers already have.</h2>
+   <p>My research kept pointing back to the same issue: platform breadth only matters when people know what is available, can use it without extra friction, and can turn the information into something useful.</p>
+  </div>
+  <div class="execDecision">
+   <b>Leadership decision</b>
+   <p>Improve adoption first, strengthen outcome intelligence next, protect the value of connected workflows, and keep watching the broader autism-care market.</p>
+  </div>
+ </div>
+
+ <div class="execSection">
+  <div class="smallcaps">Four findings worth remembering</div>
+  <h3>What I would want leadership to leave with.</h3>
+  <div class="execFindings">
+   <div class="execFinding"><span>01</span><b>Platform breadth is a real strength.</b><p>The BCBA valued having billing, authorizations, treatment plans, notes, data, graphs, and assessments in one place.</p></div>
+   <div class="execFinding"><span>02</span><b>Adoption is where value can get lost.</b><p>Training, repeated steps, and features people do not know about can weaken the advantage of a broad platform.</p></div>
+   <div class="execFinding"><span>03</span><b>Outcomes matter more as payer pressure grows.</b><p>Providers need data they can use to understand progress and communicate value to different audiences.</p></div>
+   <div class="execFinding"><span>04</span><b>Interoperability changes the competitive picture.</b><p>Better connectivity can strengthen an integrated platform, but it can also make specialized tools easier to combine.</p></div>
+  </div>
+ </div>
+
+ <div class="execSection">
+  <div class="execAsia">
+   <div class="smallcaps">Weak signal from Asia</div>
+   <h3>Autism technology may eventually follow the person, not only the provider organization.</h3>
+   <p>HKUST’s AI4ASD work stood out because it connects screening, multimodal data, clinical information, and longitudinal support. I would treat this as something to monitor, not as a prediction. The strategic question is whether CentralReach eventually creates more value by connecting parts of the wider care journey instead of trying to own all of them.</p>
+  </div>
+ </div>
+
+ <div class="execSection">
+  <div class="smallcaps">Prioritized roadmap</div>
+  <h3>What I would do first.</h3>
+  <div class="execPriorities">
+   <div class="execPriority"><div class="n">01</div><div><b>Improve adoption + workflow fit</b><p>Make existing capabilities easier to find, learn, and use.</p></div><div class="why">Immediate priority</div></div>
+   <div class="execPriority"><div class="n">02</div><div><b>Build outcomes + payer intelligence</b><p>Make progress easier to understand and communicate.</p></div><div class="why">Near-term build</div></div>
+   <div class="execPriority"><div class="n">03</div><div><b>Protect connected platform strengths</b><p>Keep the workflows that make the all-in-one model valuable.</p></div><div class="why">Defend advantage</div></div>
+   <div class="execPriority"><div class="n">04</div><div><b>Explore broader care connections</b><p>Monitor interoperability and connected autism-care models.</p></div><div class="why">Longer-term option</div></div>
+  </div>
+ </div>
+
+ <div class="execSection">
+  <div class="smallcaps">Implementation summary</div>
+  <h3>How I would move it forward.</h3>
+  <div class="execTimeline">
+   <div class="execPhase"><span>0–90 DAYS</span><b>Find the friction</b><p>Pick high-value workflows, segment adoption, review support themes, and establish a baseline.</p></div>
+   <div class="execPhase"><span>3–6 MONTHS</span><b>Test what helps</b><p>Pilot role-based onboarding and workflow improvements, then compare the results.</p></div>
+   <div class="execPhase"><span>6–12 MONTHS</span><b>Scale what works</b><p>Expand proven changes, prioritize integrations, and review market signals quarterly.</p></div>
+  </div>
+  <div class="execCTA"><b>Bottom line:</b> CentralReach does not need to win by having the longest feature list. It needs to make the features it already has matter more.</div>
+ </div>
+</section>
+
+<section class="section fullOnly" id="question">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">01 / The question</div>
+  <div><h2>Where should CentralReach focus next?</h2><p>I started this project looking at competitors and features. As I kept researching, I realized the bigger question was whether customers are actually getting the value from the features they already have.</p></div>
+ </div>
+ <div class="grid2 reveal">
+  <div class="card cardPad">
+   <div class="smallcaps">The decision</div>
+   <div class="statement">Build more, improve what exists, or connect to something bigger?</div>
+   <p class="copy">Leadership has to decide where the next investment will make the biggest difference: new capabilities, better adoption and workflow fit, or connections across the wider autism and IDD care journey.</p>
+  </div>
+  <div class="card cardPad">
+   <div class="smallcaps">What this plan is trying to answer</div>
+   <div style="display:grid;gap:12px;margin-top:12px">
+    <div><b class="pink">01</b> Where does CentralReach already stand out?</div>
+    <div><b class="pink">02</b> Where are providers still running into friction?</div>
+    <div><b class="pink">03</b> What outside changes could shift what customers expect?</div>
+    <div><b class="pink">04</b> What should CentralReach prioritize over the next few years?</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section fullOnly" id="perspective">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">02 / Three perspectives</div>
+  <div><h2>I have seen the software from <span class="pink">more than one side.</span></h2><p>My own experience helped me ask different questions. The same platform can feel completely different depending on who is using it and what they need to get done.</p></div>
+ </div>
+ <div class="card cardPad reveal">
+  <div class="tabRow" data-tabs="lens">
+   <button class="tab active" data-target="btLens">BT experience</button>
+   <button class="tab" data-target="bcbaLens">BCBA perspective</button>
+   <button class="tab" data-target="businessLens">Business + data</button>
+  </div>
+  <div class="tabPanel active" id="btLens">
+   <div class="lensPanel">
+    <div class="lensIcon">✳</div>
+    <div><div class="smallcaps">What I noticed as a BT</div><h3>The software has to work during the session.</h3><p>When I worked directly with children, I mainly needed to collect data, follow the treatment plan, and finish session notes. I had used Hi Rasmus and Ensora, so my perspective was mostly about what I needed in the moment and whether the system made the session easier or harder.</p><div class="lensTake"><b>What this added to the project:</b> usability is not an abstract feature. It affects the person delivering care in real time.</div></div>
+   </div>
+  </div>
+  <div class="tabPanel" id="bcbaLens">
+   <div class="lensPanel">
+    <div class="lensIcon">⌁</div>
+    <div><div class="smallcaps">What changed through HUMINT</div><h3>The BCBA is looking at a much bigger picture.</h3><p>My conversation with a BCBA who has used several platforms helped me understand the workload beyond what I saw as a BT. She is reviewing graphs, authorizations, treatment plans, prompting, supervision, and whether clients are actually making progress. She also pointed out that some organizations barely use features they already have.</p><div class="lensTake"><b>What this added to the project:</b> a feature only matters if the person knows it is there and can use it without creating more work.</div></div>
+   </div>
+  </div>
+  <div class="tabPanel" id="businessLens">
+   <div class="lensPanel">
+    <div class="lensIcon">⌘</div>
+    <div><div class="smallcaps">What I saw at CentralReach</div><h3>There is another side to the customer experience.</h3><p>During my CentralReach internship, I worked more with the business and operations side through Salesforce, Tableau, reporting, and cross-functional requests. That made me think about how customer information is tracked, how teams use it, and how decisions depend on having data that is actually reliable.</p><div class="lensTake"><b>What this added to the project:</b> the customer experience, the clinical workflow, and the business view all need to connect.</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section fullOnly" id="findings">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">03 / What stood out</div>
+  <div><h2>The same pattern kept showing up.</h2><p>Across my interview, market research, and experience, the strongest opportunity was not simply adding another feature. It was making existing capabilities easier to find, easier to use, and more useful in day-to-day work.</p></div>
+ </div>
+ <div class="grid2 reveal">
+  <div class="insightCard card"><div class="num">01 / PLATFORM BREADTH</div><h3>CentralReach has a lot under one roof.</h3><p>The BCBA I spoke with valued having billing, authorizations, treatment plans, notes, data collection, graphs, and assessments in one platform.</p><span class="sourceTag">BCBA HUMINT</span></div>
+  <div class="insightCard card"><div class="num">02 / WORKFLOW FRICTION</div><h3>More capability can also mean more to learn.</h3><p>She described the Learning Tree goal-creation process as tedious and said some organizations do not use features simply because staff do not know they are available.</p><span class="sourceTag">BCBA HUMINT</span></div>
+  <div class="insightCard card"><div class="num">03 / OUTCOMES</div><h3>Providers need more than data collection.</h3><p>They need to understand progress, explain it to different audiences, and connect it to treatment decisions and payer expectations.</p><span class="sourceTag">CIPHER + MARKET RESEARCH</span></div>
+  <div class="insightCard card"><div class="num">04 / THE NEXT MARKET</div><h3>The market may become bigger than ABA practice management.</h3><p>Interoperability and broader autism-care technology could change what providers expect from the systems they use.</p><span class="sourceTag">FRINGE MAP + SCENARIOS</span></div>
+ </div>
+
+ <div class="card cardPad reveal" style="margin-top:16px">
+  <div class="smallcaps">SWOT · select a quadrant</div>
+  <div class="statement" style="font-size:27px">Where CentralReach stands right now.</div>
+  <div class="swotInteractive" id="swotInteractive">
+   <button class="swotPick active" data-swot="strength"><span class="swotLetter">S / STRENGTH</span><b>Platform breadth</b><span>Clinical and business workflows in one place.</span></button>
+   <button class="swotPick" data-swot="weakness"><span class="swotLetter">W / WEAKNESS</span><b>Complexity + adoption</b><span>Useful features can be hard to learn or easy to miss.</span></button>
+   <button class="swotPick" data-swot="opportunity"><span class="swotLetter">O / OPPORTUNITY</span><b>Make existing value easier to reach</b><span>Training, workflow improvements, and better use of data.</span></button>
+   <button class="swotPick" data-swot="threat"><span class="swotLetter">T / THREAT</span><b>More pressure from outside</b><span>Reimbursement, specialized tools, and interoperability.</span></button>
+  </div>
+  <div class="swotDetail" id="swotDetail"><b class="pink">Strength:</b> The BCBA I interviewed valued having billing, authorizations, treatment plans, notes, data collection, and graphs available within one platform. The advantage is strongest when those pieces work together.</div>
+ </div>
+
+ <div class="card flowWrap reveal" style="margin-top:16px">
+  <div class="smallcaps">Interactive value chain</div>
+  <div class="statement" style="font-size:28px">A capability only becomes an advantage when it makes a difference.</div>
+  <div class="flowSteps" id="valueFlow">
+   <button class="flowStep active" data-flow="Capability"><span class="flowCircle">01</span><b>Capability</b><small>It exists</small></button>
+   <button class="flowStep" data-flow="Awareness"><span class="flowCircle">02</span><b>Awareness</b><small>People know it</small></button>
+   <button class="flowStep" data-flow="Workflow fit"><span class="flowCircle">03</span><b>Workflow fit</b><small>It works in practice</small></button>
+   <button class="flowStep" data-flow="Useful outcome"><span class="flowCircle">04</span><b>Useful outcome</b><small>It helps someone</small></button>
+   <button class="flowStep" data-flow="Competitive value"><span class="flowCircle">05</span><b>Competitive value</b><small>It changes the choice</small></button>
+  </div>
+  <div class="flowDetail" id="flowDetail"><strong>Capability:</strong> Having a feature is only the starting point. It still has to reach the people who need it.</div>
+ </div>
+</section>
+
+<section class="section fullOnly" id="market">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">04 / Competitive landscape</div>
+  <div><h2>Different platforms stand out for different reasons.</h2><p>I did not treat this as a full technical feature audit. I focused on what came up through the BCBA interview and my own experience. These are individual user observations, not a claim about every customer of each platform.</p></div>
+ </div>
+ <div class="card comparison reveal">
+  <div class="compareHead"><h3>Platform comparison · choose a platform</h3><span class="smallcaps">HUMINT-led view</span></div>
+  <div class="compareBody">
+   <div class="competitorTabs" id="competitorTabs">
+    <button class="compTab active" data-comp="central">CentralReach</button>
+    <button class="compTab" data-comp="motivity">Motivity</button>
+    <button class="compTab" data-comp="catalyst">Catalyst + Rethink</button>
+    <button class="compTab" data-comp="aloha">AlohaABA</button>
+    <button class="compTab" data-comp="ensora">Ensora + Hi Rasmus</button>
+   </div>
+   <div class="compDetail" id="compDetail">
+    <div><div class="compLabel">What stood out</div><div class="compBrand">CentralReach</div></div>
+    <div><p>The BCBA valued the number of workflows available in one place, especially being able to connect treatment plans with client graphs and access authorizations, billing, notes, and data collection. The trade-off is that some areas can feel tedious and customers may not use everything available.</p><span class="sourceTag">BCBA interview</span></div>
+   </div>
+   <div class="caveat">Important context: this comparison reflects one experienced BCBA’s reported use of multiple platforms plus my own prior BT experience. It is useful for identifying questions to investigate, not for ranking the entire market.</div>
+  </div>
+ </div>
+</section>
+
+<section class="section fullOnly" id="forces">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">05 / Outside forces</div>
+  <div><h2>CentralReach cannot control the market around it.</h2><p>My fringe map helped me move beyond competitors and look at the forces shaping what ABA providers will need next. Select a driver to see the signals I kept coming back to.</p></div>
+ </div>
+ <div class="forceTabs reveal" id="forceTabs">
+  <button class="forceTab active" data-force="public"><b>Public health</b><span>What care needs to achieve</span></button>
+  <button class="forceTab" data-force="government"><b>Government</b><span>What the system requires</span></button>
+  <button class="forceTab" data-force="technology"><b>Technology</b><span>How the work changes</span></button>
+ </div>
+ <div class="forcePanel reveal" id="forcePanel">
+  <div class="smallcaps">Driver 01</div><h3>Public health</h3><p>The bigger question is whether technology helps providers show meaningful progress and support access to care. Outcome expectations, workforce shortages, and family needs all affect what a useful platform looks like. CentralReach’s acquisitions of SpectrumAi and AI.Measures also show how much attention is moving toward assessments, predictive analytics, and outcomes-based care (MarketLine Research, 2026).</p>
+  <div class="signalList"><span class="signal">Measurable outcomes</span><span class="signal">Access to care</span><span class="signal">Workforce shortages</span><span class="signal">Family support</span></div>
+ </div>
+</section>
+
+<section class="section fullOnly" id="asia">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">06 / Weak signal</div>
+  <div><h2>The Asia research changed how I was looking at the market.</h2><p>This was one of the most interesting parts of the project because it pushed me to think beyond the way ABA software is usually structured in the U.S.</p></div>
+ </div>
+ <div class="asiaFeature reveal">
+  <div class="asiaTop">
+   <div>
+    <span class="asiaBadge">Weak signal · not a direct competitor</span>
+    <h3>What if autism technology followed the <em class="pink">person</em>, not just the provider organization?</h3>
+    <p>HKUST’s AI4ASD work stood out because it brings together screening, multimodal data, clinical information, and longitudinal support (HKUST AI4ASD, 2026). I treated it as an early signal of a broader model for autism technology, not proof that the whole market is moving in this direction.</p>
+   </div>
+   <div class="journeyVisual" id="journeyVisual">
+    <button class="journeyNode active" data-journey="screening">Screening</button><span class="journeyArrow">→</span>
+    <button class="journeyNode" data-journey="clinical">Clinical information</button><span class="journeyArrow">→</span>
+    <button class="journeyNode" data-journey="longitudinal">Longitudinal support</button>
+   </div>
+  </div>
+  <div class="journeyInfo" id="journeyInfo"><b class="pink">Screening:</b> The signal begins earlier than practice management. It raises the question of how information could connect from identification through later services.</div>
+  <div class="asiaBottom">
+   <div><b>Why I included it</b><span>It challenges the assumption that the ABA software market will always be limited to managing an ABA organization.</span></div>
+   <div><b>What it could mean</b><span>CentralReach may need to think about partnerships and connections across the wider care journey.</span></div>
+   <div><b>What I would monitor</b><span>Connected autism-care models, longitudinal records, caregiver tools, and interoperability.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section fullOnly" id="future">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">07 / Scenario planning</div>
+  <div><h2>Three possible futures. The technology improves in all of them.</h2><p>My scenarios look at how public health, government, and technology could develop by 2041. The difference is not whether the technology gets better. It is what that technology is actually helping people do.</p></div>
+ </div>
+ <div class="scenarioLayout reveal">
+  <div class="scenarioPicker" id="scenarioPicker">
+   <button class="scenarioPick active" data-scenario="connected"><b>The System Finally Connects</b><small>OPTIMISTIC · 2041</small></button>
+   <button class="scenarioPick" data-scenario="smarter"><b>Everything Is Smarter, but the Problems Look Familiar</b><small>PRAGMATIC · 2041</small></button>
+   <button class="scenarioPick" data-scenario="measured"><b>We Measured Everything and Improved Very Little</b><small>CATASTROPHIC · 2041</small></button>
+  </div>
+  <div class="card scenarioContent" id="scenarioContent">
+   <div class="smallcaps">Optimistic · 2041</div>
+   <h3>The System Finally Connects</h3>
+   <p>Clinical progress, authorizations, assessments, treatment history, and caregiver information connect across different parts of care. Technology handles more of the repetitive work, while clinicians still make the decisions. The platform follows the individual instead of only following the ABA organization.</p>
+   <div class="scenarioMeta">
+    <div><b>What changes</b><span>Information moves more easily across services and providers.</span></div>
+    <div><b>CentralReach opportunity</b><span>Become a connection layer across autism and IDD care.</span></div>
+    <div><b>Assumption to challenge</b><span>Better interoperability does not automatically mean one platform wins.</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="card cardPad reveal" style="margin-top:15px">
+  <div class="smallcaps">The question I would keep asking</div>
+  <div class="statement" style="font-size:clamp(22px,3vw,34px)">Does technology reduce friction in autism care, or does it just get better at helping everyone manage more of it?</div>
+  <p class="copy">That question connects all three scenarios. It also keeps the strategy focused on the problems that are likely to last: reimbursement pressure, administrative work, workforce limits, outcome expectations, and access to care.</p>
+ </div>
+</section>
+
+<section class="section fullOnly" id="roadmap">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">08 / Recommendations</div>
+  <div><h2>What I would prioritize first.</h2><p>The order matters. My recommendation is to get more value from what CentralReach already has before treating every market change as a reason to build another feature.</p></div>
+ </div>
+ <div class="priorityStack reveal" id="priorityStack">
+  <article class="priority">
+   <div class="priorityNum">01</div>
+   <div><h3>Make existing features easier to use</h3><p>Start with the workflows where customers already spend time or get stuck. Improve discovery, onboarding, and the steps involved in common clinical tasks.</p><button class="expandBtn" data-priority="one">+ WHY THIS COMES FIRST</button></div>
+   <div class="priorityMeta"><span>First priority</span><b>Adoption + workflow fit</b></div>
+   <div class="priorityMore" id="priority-one">
+    <div><b>Evidence</b>BCBA feedback on Learning Tree, goal writing, and underused features.</div>
+    <div><b>First move</b>Identify high-friction workflows by user role and customer segment.</div>
+    <div><b>Measure</b>Feature adoption, time-to-value, repeated support issues, and workflow effort.</div>
+   </div>
+  </article>
+  <article class="priority">
+   <div class="priorityNum">02</div>
+   <div><h3>Make outcomes easier to understand and communicate</h3><p>Connect clinical data with the information BCBAs, providers, payers, and families actually need to make decisions.</p><button class="expandBtn" data-priority="two">+ WHY THIS MATTERS</button></div>
+   <div class="priorityMeta"><span>Next priority</span><b>Outcomes + payer needs</b></div>
+   <div class="priorityMore" id="priority-two">
+    <div><b>Evidence</b>Market research on outcomes-based care, reimbursement, and documentation pressure.</div>
+    <div><b>First move</b>Map which reports and measures different stakeholders need.</div>
+    <div><b>Measure</b>Report preparation effort, report use, and stakeholder feedback.</div>
+   </div>
+  </article>
+  <article class="priority">
+   <div class="priorityNum">03</div>
+   <div><h3>Protect the value of the all-in-one platform</h3><p>Keep the connected workflows that make CentralReach useful, but do not assume breadth alone will keep customers.</p><button class="expandBtn" data-priority="three">+ WHY THIS MATTERS</button></div>
+   <div class="priorityMeta"><span>Build on strength</span><b>Integration + retention</b></div>
+   <div class="priorityMore" id="priority-three">
+    <div><b>Evidence</b>BCBA interview highlighted value in billing, authorizations, treatment plans, notes, data, and graphs in one place.</div>
+    <div><b>First move</b>Identify which workflows customers value most and where integrations are still needed.</div>
+    <div><b>Measure</b>Usage depth, customer retention themes, and integration demand.</div>
+   </div>
+  </article>
+  <article class="priority">
+   <div class="priorityNum">04</div>
+   <div><h3>Keep watching the broader autism-care market</h3><p>Explore partnerships and interoperability opportunities instead of assuming CentralReach needs to own every part of the care journey.</p><button class="expandBtn" data-priority="four">+ WHY THIS IS LONGER TERM</button></div>
+   <div class="priorityMeta"><span>Longer term</span><b>Partnerships + foresight</b></div>
+   <div class="priorityMore" id="priority-four">
+    <div><b>Evidence</b>Asia weak signal, CIPHER analysis, and 2041 scenario planning.</div>
+    <div><b>First move</b>Maintain a watchlist of connected-care models and relevant partnerships.</div>
+    <div><b>Measure</b>Signal reviews completed, partnership opportunities assessed, and decisions informed.</div>
+   </div>
+  </article>
+ </div>
+ <div class="card cardPad reveal" style="margin-top:18px">
+  <div class="smallcaps">Decision portfolio</div>
+  <div class="statement" style="font-size:27px">Not every opportunity needs the same level of investment.</div>
+  <div class="decisionMatrix">
+   <div class="matrixCell"><span class="tag">Do now</span><h4>Improve adoption and workflow fit</h4><p>Close the gap between what customers already have and what they actually use.</p></div>
+   <div class="matrixCell"><span class="tag">Build next</span><h4>Outcomes and payer intelligence</h4><p>Make information more useful as documentation and outcome expectations change.</p></div>
+   <div class="matrixCell"><span class="tag">Protect</span><h4>Connected platform strengths</h4><p>Keep the workflows that make an integrated platform valuable.</p></div>
+   <div class="matrixCell"><span class="tag">Monitor / explore</span><h4>Broader care ecosystem</h4><p>Learn where partnerships and interoperability could matter before making a major bet.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section fullOnly" id="execution">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">09 / Implementation</div>
+  <div><h2>A practical way to move this forward.</h2><p>This is a proposed roadmap, not a claim that these initiatives are already underway. Select a phase to see what I would want the team to do.</p></div>
+ </div>
+ <div class="roadmapWrap reveal" id="phasePicker">
+  <button class="phaseBtn active" data-phase="phase1"><span class="phaseNo">0–90 days</span><h3>Find the friction</h3><p>Get a clearer picture of what customers use and where they get stuck.</p></button>
+  <button class="phaseBtn" data-phase="phase2"><span class="phaseNo">3–6 months</span><h3>Test what helps</h3><p>Try targeted improvements and see whether they make a difference.</p></button>
+  <button class="phaseBtn" data-phase="phase3"><span class="phaseNo">6–12 months</span><h3>Scale what works</h3><p>Expand improvements that show a real benefit.</p></button>
+ </div>
+ <div class="phaseDetail reveal" id="phaseDetail">
+  <h4>0–90 days · Find the friction</h4>
+  <ul><li>Choose a small group of high-value clinical and operational workflows.</li><li>Segment feature adoption by role and customer type.</li><li>Review common support themes with Customer Success.</li><li>Talk to BCBAs and BTs about where work is repeated or unclear.</li><li>Set a baseline before changing the workflow.</li></ul>
+ </div>
+ <div class="kpiSection reveal">
+  <div class="smallcaps">How to tell if it is working</div>
+  <p class="copy" style="margin:5px 0 13px">These are proposed measures. Select one to see what I would track and why.</p>
+  <div class="kpiGrid" id="kpiGrid">
+   <button class="kpiBtn active" data-kpi="adoption"><b>Feature adoption</b><span>Are people using it?</span></button>
+   <button class="kpiBtn" data-kpi="time"><b>Time-to-value</b><span>How long to useful adoption?</span></button>
+   <button class="kpiBtn" data-kpi="effort"><b>Workflow effort</b><span>How much work does it take?</span></button>
+   <button class="kpiBtn" data-kpi="outcomes"><b>Outcome reporting</b><span>Can people use the data?</span></button>
+   <button class="kpiBtn" data-kpi="support"><b>Support friction</b><span>What keeps going wrong?</span></button>
+   <button class="kpiBtn" data-kpi="integration"><b>Integration demand</b><span>What needs to connect?</span></button>
+   <button class="kpiBtn" data-kpi="retention"><b>Customer retention</b><span>Does value keep customers?</span></button>
+   <button class="kpiBtn" data-kpi="signals"><b>Market signals</b><span>What is changing outside?</span></button>
+  </div>
+  <div class="kpiDetail" id="kpiDetail"><b class="pink">Feature adoption:</b> Track use of selected capabilities by role and customer segment. This helps show whether access to a feature is translating into actual use.</div>
+ </div>
+</section>
+
+<section class="section analystOnly fullOnly" id="ai">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">10 / AI + analyst judgment</div>
+  <div><h2>AI helped with the research. It did not make the decision.</h2><p>The AI stress test was useful because it showed how easily an answer can drift away from the actual research question. The first response kept pushing more AI. The refined prompt challenged that direction.</p></div>
+ </div>
+ <div class="card cardPad reveal">
+  <div class="aiToggle" id="aiToggle">
+   <button class="active" data-ai="first">First response</button>
+   <button data-ai="refined">Refined response</button>
+  </div>
+  <div class="aiText active" id="aiFirst"><div class="smallcaps">What I did not want</div><h3 style="font-size:23px;letter-spacing:-.04em;margin:7px 0">A strategy that just adds more technology.</h3><p class="copy">The first response focused heavily on adding more AI, predictive analytics, cybersecurity, and future estimates. Some of those topics matter, but the suggestions were too broad and would have pulled the project away from the strongest signals I had actually researched.</p></div>
+  <div class="aiText" id="aiRefined"><div class="smallcaps">What made the second response more useful</div><h3 style="font-size:23px;letter-spacing:-.04em;margin:7px 0">It challenged the assumptions instead.</h3><p class="copy">I asked the tool to stay with my three drivers: public health, government, and technology. I also told it not to invent future numbers. The stronger insight was that interoperability could help specialized tools as much as all-in-one platforms. That changed the strategic question.</p></div>
+ </div>
+
+ <div class="card cardPad reveal" style="margin-top:13px">
+  <div class="smallcaps">Responsible CI + AI guardrails</div>
+  <div class="statement" style="font-size:25px">A useful answer still needs a person checking it.</div>
+  <div class="guardrailGrid" id="guardrailGrid">
+   <button class="guardrailBtn active" data-guardrail="sources"><b>Trace the source</b><span>Can I find the original?</span></button>
+   <button class="guardrailBtn" data-guardrail="bias"><b>Challenge the prompt</b><span>Am I leading the answer?</span></button>
+   <button class="guardrailBtn" data-guardrail="review"><b>Keep human review</b><span>Who owns the conclusion?</span></button>
+   <button class="guardrailBtn" data-guardrail="privacy"><b>Protect sensitive data</b><span>What should never be entered?</span></button>
+  </div>
+  <div class="guardrailDetail" id="guardrailDetail"><b class="pink">Trace the source:</b> Important claims need an original source that can be checked. I would not use an AI summary as the only evidence behind a recommendation.</div>
+ </div>
+
+ <div class="grid2 reveal" style="margin-top:13px">
+  <div class="card cardPad"><div class="smallcaps">What I would keep</div><div class="statement" style="font-size:25px">Use AI to organize and challenge ideas.</div><p class="copy">It can help identify connections, but the claims still need to be checked against the original research.</p></div>
+  <div class="card cardPad"><div class="smallcaps">What I would not do</div><div class="statement" style="font-size:25px">Treat a confident answer like evidence.</div><p class="copy">I would not use unsupported predictions or assume a polished summary is accurate just because it sounds convincing.</p></div>
+ </div>
+</section>
+
+
+<section class="section analystOnly fullOnly" id="evidence">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">11 / Evidence quality</div>
+  <div><h2>Not every source tells us the same thing.</h2><p>I wanted to separate what a source directly supports from what I am interpreting from it. Select a source to see how much weight I would give it and where I would still want more information.</p></div>
+ </div>
+ <div class="card cardPad reveal">
+  <div class="evidenceGrid">
+   <div class="evidencePick" id="evidencePick">
+    <button class="active" data-evidence="humint">BCBA interview<span>Primary HUMINT</span></button>
+    <button data-evidence="marketline">MarketLine<span>Deal research</span></button>
+    <button data-evidence="cms">CMS rule<span>Policy source</span></button>
+    <button data-evidence="hkust">HKUST AI4ASD<span>Weak signal</span></button>
+   </div>
+   <div class="evidenceRead" id="evidenceRead">
+    <div class="smallcaps">Primary HUMINT</div><h3>Strong for one user's experience. Limited for the whole market.</h3>
+    <p>The BCBA interview gives direct examples of how an experienced user works across platforms. It is useful for identifying workflow questions and potential friction. One interview cannot establish how common those experiences are across all ABA organizations, so the findings should be tested with more users.</p>
+    <span class="confidence">Direct experience · limited generalizability</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section fullOnly" id="sources">
+ <div class="sectionHead reveal">
+  <div class="sectionNum">12 / Sources</div>
+  <div><h2>What this strategy is based on.</h2><p>I used a mix of market research, course analysis, and primary experience. The interview findings are one person’s experience and should be tested with a wider group before being treated as a customer-wide pattern.</p></div>
+ </div>
+ <div class="refList reveal">
+  <div class="refItem"><b>CentralReach.</b> (2026, September 22). <i>CentralReach launches ReportDraftAI to cut the manual work behind ABA reports</i> [Press release]. PR Newswire. <a href="https://www.prnewswire.com/news-releases/centralreach-launches-reportdraftai-to-cut-the-manual-work-behind-aba-reports-302885090.html" target="_blank" rel="noopener">https://www.prnewswire.com/news-releases/centralreach-launches-reportdraftai-to-cut-the-manual-work-behind-aba-reports-302885090.html</a></div>
+  <div class="refItem"><b>Centers for Medicare & Medicaid Services.</b> (2024). <i>CMS interoperability and prior authorization final rule (CMS-0057-F).</i> <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f" target="_blank" rel="noopener">https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f</a></div>
+  <div class="refItem"><b>HKUST AI4ASD.</b> (2026). <i>AI4ASD: Child neurodevelopment AI.</i> <a href="https://ai4asd.tech/" target="_blank" rel="noopener">https://ai4asd.tech/</a></div>
+  <div class="refItem"><b>MarketLine Research.</b> (2026, September 16). <i>CentralReach acquires SpectrumAi and AI.Measures</i> [Deal report]. MarketLine. Accessed through Rutgers University Libraries.</div>
+  <div class="refItem"><b>Primary human intelligence.</b> BCBA interview conducted for this course project. The interview is treated as a primary source; observations are attributed to the source and are not presented as representative market-wide findings.</div>
+  <div class="refItem"><b>Professional experience.</b> Prior behavioral therapist experience using Hi Rasmus and Ensora, and CentralReach internship experience in Business Operations and CRM Data & Analytics. Included as firsthand context rather than an independent market source.</div>
+ </div>
+ <p class="sourceNote">Evidence note: The recommendations are strategic proposals based on the evidence gathered for this course. They are not internal CentralReach performance findings or verified customer-wide adoption statistics. Company announcements are used to identify stated capabilities and strategy, not as independent proof of customer outcomes.</p></section>
+
+<section class="finalWrap">
+ <div class="finalCard reveal">
+  <div class="kicker">The recommendation</div>
+  <h2>CentralReach does not need to win by having the longest feature list. It needs to make the features it has <em class="pink">matter more.</em></h2>
+  <p>Start with adoption and workflow fit. Make outcomes easier to understand. Protect the value of connected workflows. Then keep exploring where interoperability and the broader autism-care journey could take the market.</p>
+  <div class="finalActions">
+   <button class="btn hot" id="finalPrint">Save as PDF</button>
+   <a class="btn" href="#top" style="text-decoration:none">Back to beginning ↑</a>
+  </div>
+ </div>
+</section>
+
+<footer class="footer">
+ <span><b>Julianne Habib</b> · Competitive Intelligence Strategic Plan · Rutgers University</span>
+ <span>Fall 2026 · CentralReach / ABA + IDD software</span>
+</footer>
+</main>
+</div>
+
+
+<script>
+(function(){
+ const $=(s,root=document)=>root.querySelector(s);
+ const $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+
+ // Scroll progress and active section tracking
+ const progress=$("#scrollProgress");
+ const navLinks=$$(".topnav a, .sideLinks a");
+ const sections=$$("main section[id]");
+ function onScroll(){
+  const doc=document.documentElement;
+  const max=doc.scrollHeight-doc.clientHeight;
+  progress.style.width=(max>0?(doc.scrollTop/max)*100:0)+"%";
+  let current="";
+  sections.forEach(sec=>{if(window.scrollY>=sec.offsetTop-150)current=sec.id});
+  navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+current));
+ }
+ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+ // Reveal animation
+ const revealEls=$$(".reveal");
+ if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.08});
+  revealEls.forEach(el=>io.observe(el));
+ }else revealEls.forEach(el=>el.classList.add("visible"));
+
+ // Tabs: lived perspectives
+ $$(".tab[data-target]").forEach(btn=>btn.addEventListener("click",()=>{
+  const parent=btn.closest(".card");
+  $$(".tab",parent).forEach(x=>x.classList.toggle("active",x===btn));
+  $$(".tabPanel",parent).forEach(p=>p.classList.toggle("active",p.id===btn.dataset.target));
+ }));
+
+ // Value chain interaction
+ const flowCopy={
+  "Capability":"Having a feature is only the starting point. It still has to reach the people who need it.",
+  "Awareness":"Staff need to know what is available and understand when it is useful. A feature that goes unnoticed cannot create much value.",
+  "Workflow fit":"The feature has to fit the way a BT, BCBA, or administrator actually works. If it adds unnecessary steps, adoption can suffer.",
+  "Useful outcome":"The information needs to help someone make a decision, explain progress, or reduce repeated work.",
+  "Competitive value":"Only after the benefit is visible can it influence customer satisfaction, retention, expansion, or a platform decision."
+ };
+ $$(".flowStep").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".flowStep").forEach(x=>x.classList.toggle("active",x===btn));
+  $("#flowDetail").innerHTML="<strong>"+btn.dataset.flow+":</strong> "+flowCopy[btn.dataset.flow];
+ }));
+
+
+ // SWOT interaction
+ const swotCopy={
+  strength:"The BCBA I interviewed valued having billing, authorizations, treatment plans, notes, data collection, and graphs available within one platform. The advantage is strongest when those pieces work together.",
+  weakness:"The same interview surfaced repeated clicks in goal creation, a learning curve for newer users, and organizations that do not use all the features available to them. I would want to test how often these issues appear across customers.",
+  opportunity:"CentralReach could make more of its existing platform value visible through role-based onboarding, easier goal workflows, better use of clinical data, and reporting that helps different audiences understand progress.",
+  threat:"Payer expectations, staffing shortages, specialized point solutions, and better interoperability could all change what providers expect. Better connectivity may also make it easier for customers to combine products instead of relying on one platform."
+ };
+ $$(".swotPick").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".swotPick").forEach(x=>x.classList.toggle("active",x===btn));
+  $("#swotDetail").innerHTML='<b class="pink">'+btn.querySelector(".swotLetter").textContent.split(" / ")[1]+':</b> '+swotCopy[btn.dataset.swot];
+ }));
+
+ // Competitor lens
+ const comp={
+  central:{name:"CentralReach",label:"What stood out",text:"The BCBA valued the number of workflows available in one platform, especially being able to connect treatment plans with client graphs and access authorizations, billing, notes, and data collection. The trade-off is that some areas can feel tedious and customers may not use everything available.",source:"BCBA interview"},
+  motivity:{name:"Motivity",label:"What stood out",text:"Motivity stood out to the BCBA because goals can be built into the platform and then individualized for each client instead of always being written completely from scratch. That is a useful comparison point for goal creation and workflow efficiency.",source:"BCBA interview"},
+  catalyst:{name:"Catalyst + Rethink",label:"What stood out",text:"The BCBA described having more difficulty using these platforms and said it could be harder to look at the system and quickly understand whether a client was making progress. This is her experience, not a broad usability rating.",source:"BCBA interview"},
+  aloha:{name:"AlohaABA",label:"What stood out",text:"The BCBA mentioned that session notes could be completed in AlohaABA, but client data was not collected directly in the platform in the workflow she used. This raised a question about how well documentation and data collection connect.",source:"BCBA interview"},
+  ensora:{name:"Ensora + Hi Rasmus",label:"My experience",text:"I had used Hi Rasmus and Ensora while working as a BT. That gave me a direct view of session-level software use, but I did not use them in the same BCBA capacity as my interview source. I kept these platforms in the competitive set without making a wider feature claim.",source:"Prior BT experience"}
+ };
+ $$(".compTab").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".compTab").forEach(x=>x.classList.toggle("active",x===btn));
+  const c=comp[btn.dataset.comp];
+  $("#compDetail").innerHTML='<div><div class="compLabel">'+c.label+'</div><div class="compBrand">'+c.name+'</div></div><div><p>'+c.text+'</p><span class="sourceTag">'+c.source+'</span></div>';
+ }));
+
+ // External drivers
+ const forces={
+  public:{num:"Driver 01",title:"Public health",text:"The bigger question is whether technology helps providers show meaningful progress and support access to care. Outcome expectations, workforce shortages, and family needs all affect what a useful platform looks like.",signals:["Measurable outcomes","Access to care","Workforce shortages","Family support"]},
+  government:{num:"Driver 02",title:"Government",text:"Reimbursement, authorization rules, documentation requirements, and healthcare data exchange can change what providers need from their software. CMS’s interoperability and prior authorization rule includes API requirements beginning in 2027 (Centers for Medicare & Medicaid Services, 2024). These pressures sit outside CentralReach’s control but can shape product priorities.",signals:["Payer requirements","Prior authorization","Documentation policy","Interoperability rules"]},
+  technology:{num:"Driver 03",title:"Technology",text:"AI and automation may become expected parts of most platforms. CentralReach’s ReportDraftAI is one example: it brings authorization, clinical, and progress information into a draft report for the BCBA to review (CentralReach, 2026). Interoperability could make information easier to move, but it could also make specialized tools easier to combine with an all-in-one system.",signals:["AI-assisted workflows","Automation","Interoperability","Specialized tools"] }
+ };
+ $$(".forceTab").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".forceTab").forEach(x=>x.classList.toggle("active",x===btn));
+  const f=forces[btn.dataset.force];
+  $("#forcePanel").innerHTML='<div class="smallcaps">'+f.num+'</div><h3>'+f.title+'</h3><p>'+f.text+'</p><div class="signalList">'+f.signals.map(s=>'<span class="signal">'+s+'</span>').join("")+'</div>';
+ }));
+
+ // Asia weak signal journey
+ const journey={
+  screening:"The signal begins earlier than practice management. It raises the question of how information could connect from identification through later services.",
+  clinical:"The project brings clinical information and multimodal data into the picture. For CentralReach, the question is how information from different sources could support clinical decisions without replacing professional judgment.",
+  longitudinal:"Longitudinal support points toward a longer view of the individual’s needs. I treated this as a reason to monitor connected autism-care models, not as proof that the whole ABA software market is already moving this way."
+ };
+ $$(".journeyNode").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".journeyNode").forEach(x=>x.classList.toggle("active",x===btn));
+  $("#journeyInfo").innerHTML='<b class="pink">'+btn.textContent+':</b> '+journey[btn.dataset.journey];
+ }));
+
+ // Scenario selector
+ const scenarios={
+  connected:{label:"Optimistic · 2041",title:"The System Finally Connects",body:"Clinical progress, authorizations, assessments, treatment history, and caregiver information connect across different parts of care. Technology handles more of the repetitive work, while clinicians still make the decisions. The platform follows the individual instead of only following the ABA organization.",change:"Information moves more easily across services and providers.",opportunity:"CentralReach could become a connection layer across autism and IDD care.",assumption:"Better interoperability does not automatically mean one platform wins."},
+  smarter:{label:"Pragmatic · 2041",title:"Everything Is Smarter, but the Problems Look Familiar",body:"AI-assisted documentation, automated reporting, and authorization monitoring become normal. Providers still deal with reimbursement pressure, staffing shortages, and questions about what outcomes should count. All-in-one platforms and specialized tools continue to exist side by side.",change:"AI becomes expected infrastructure rather than a major differentiator.",opportunity:"CentralReach competes on usability, integration, and whether the platform actually makes work easier.",assumption:"Technology can improve while the underlying administrative burden stays high."},
+  measured:{label:"Catastrophic · 2041",title:"We Measured Everything and Improved Very Little",body:"Reimbursement restrictions, documentation requirements, workforce shortages, and technology complexity increase faster than providers can adapt. Large organizations can afford advanced systems while smaller providers struggle. Families may face fewer options and longer waitlists.",change:"More data is collected, but the system is not necessarily clearer or easier to navigate.",opportunity:"CentralReach could help providers manage complexity, but should also consider affordability and access.",assumption:"A software company can do well financially while the care system around it becomes harder to navigate."}
+ };
+ $$(".scenarioPick").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".scenarioPick").forEach(x=>x.classList.toggle("active",x===btn));
+  const s=scenarios[btn.dataset.scenario];
+  $("#scenarioContent").innerHTML='<div class="smallcaps">'+s.label+'</div><h3>'+s.title+'</h3><p>'+s.body+'</p><div class="scenarioMeta"><div><b>What changes</b><span>'+s.change+'</span></div><div><b>CentralReach opportunity</b><span>'+s.opportunity+'</span></div><div><b>Assumption to challenge</b><span>'+s.assumption+'</span></div></div>';
+ }));
+
+ // Priority expanders
+ $$(".expandBtn").forEach(btn=>btn.addEventListener("click",()=>{
+  const panel=$("#priority-"+btn.dataset.priority);
+  const open=panel.classList.toggle("show");
+  btn.textContent=(open?"− HIDE DETAILS":"+ "+btn.textContent.replace(/^\+\s*/,"").toUpperCase());
+ }));
+
+ // Implementation phase details
+ const phases={
+  phase1:{title:"0–90 days · Find the friction",items:["Choose a small group of high-value clinical and operational workflows.","Segment feature adoption by role and customer type.","Review common support themes with Customer Success.","Talk to BCBAs and BTs about where work is repeated or unclear.","Set a baseline before changing the workflow."]},
+  phase2:{title:"3–6 months · Test what helps",items:["Pilot role-based onboarding for selected workflows.","Test simpler goal-creation or data-review steps where friction is confirmed.","Build a payer and outcomes intelligence brief for internal teams.","Compare adoption and workflow effort before and after the pilot.","Keep the improvements that show a measurable benefit."]},
+  phase3:{title:"6–12 months · Scale what works",items:["Expand the onboarding and workflow changes that performed well.","Use customer evidence to prioritize integrations and partnerships.","Share findings with Product, Customer Success, and leadership.","Review external market signals quarterly.","Update the roadmap as payer and provider needs change."]}
+ };
+ $$(".phaseBtn").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".phaseBtn").forEach(x=>x.classList.toggle("active",x===btn));
+  const p=phases[btn.dataset.phase];
+  $("#phaseDetail").innerHTML='<h4>'+p.title+'</h4><ul>'+p.items.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
+ }));
+
+ // KPI explanations
+ const kpis={
+  adoption:"Track use of selected capabilities by role and customer segment. This helps show whether access to a feature is translating into actual use.",
+  time:"Measure the time from implementation or training to consistent use of a selected workflow.",
+  effort:"Observe how many steps, handoffs, or repeated actions are involved in completing common tasks.",
+  outcomes:"Track whether users can prepare and communicate useful progress information without rebuilding reports manually.",
+  support:"Group support requests by training, setup, discoverability, usability, or technical issue to find recurring friction.",
+  integration:"Track repeated requests for outside connections and the workarounds customers currently use.",
+  retention:"Review retention and expansion themes alongside adoption and workflow data. Do not assume one metric explains the whole relationship.",
+  signals:"Track external changes in reimbursement, policy, competitors, and connected-care technology, then record which decisions they inform."
+ };
+ $$(".kpiBtn").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".kpiBtn").forEach(x=>x.classList.toggle("active",x===btn));
+  $("#kpiDetail").innerHTML='<b class="pink">'+btn.querySelector("b").textContent+':</b> '+kpis[btn.dataset.kpi];
+ }));
+
+ // AI stress test tabs
+ $$("#aiToggle button").forEach(btn=>btn.addEventListener("click",()=>{
+  $$("#aiToggle button").forEach(x=>x.classList.toggle("active",x===btn));
+  $$(".aiText").forEach(x=>x.classList.toggle("active",x.id===(btn.dataset.ai==="first"?"aiFirst":"aiRefined")));
+ }));
+
+
+ // Responsible CI and AI guardrails
+ const guardrails={
+  sources:"Important claims need an original source that can be checked. I would not use an AI summary as the only evidence behind a recommendation.",
+  bias:"I would test whether the prompt assumes the answer or favors one competitor. A neutral prompt should allow the evidence to point in either direction.",
+  review:"A human analyst should verify facts, separate findings from interpretation, and own the recommendation before it reaches leadership.",
+  privacy:"I would not enter identifiable client information, confidential company material, or sensitive records into an unapproved AI tool."
+ };
+ $$(".guardrailBtn").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".guardrailBtn").forEach(x=>x.classList.toggle("active",x===btn));
+  $("#guardrailDetail").innerHTML='<b class="pink">'+btn.querySelector("b").textContent+':</b> '+guardrails[btn.dataset.guardrail];
+ }));
+
+ // Evidence quality interaction
+ const evidenceNotes={
+  humint:{label:"Primary HUMINT",title:"Strong for one user's experience. Limited for the whole market.",text:"The BCBA interview gives direct examples of how an experienced user works across platforms. It is useful for identifying workflow questions and potential friction. One interview cannot establish how common those experiences are across all ABA organizations, so the findings should be tested with more users.",confidence:"Direct experience · limited generalizability"},
+  marketline:{label:"Deal research",title:"Useful for what the acquisition adds. Not proof of customer impact.",text:"MarketLine documents CentralReach's completed acquisitions of SpectrumAi and AI.Measures and describes capabilities in assessment, video data capture, and predictive analytics. This supports the strategic direction toward outcomes-based care. It does not independently establish how much customers use the products or whether outcomes have improved.",confidence:"Documented transaction · impact not independently measured"},
+  cms:{label:"Policy source",title:"Strong for the rule. Strategic implications still need interpretation.",text:"CMS is the primary source for the interoperability and prior authorization rule. The rule supports the broader point that healthcare data exchange is changing. The connection to future ABA software demand is a strategic inference, not a direct CMS statement about CentralReach.",confidence:"Primary policy source · market impact is an inference"},
+  hkust:{label:"Weak signal",title:"Worth monitoring. Not a forecast of the U.S. market.",text:"The AI4ASD source supports the existence and stated focus of a broader child neurodevelopment technology project. I included it because it points to a different way autism technology could be organized. It is a weak signal, not evidence that U.S. ABA platforms will adopt the same model.",confidence:"Early signal · low confidence in U.S. market impact"}
+ };
+ $$(".evidencePick button").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".evidencePick button").forEach(x=>x.classList.toggle("active",x===btn));
+  const e=evidenceNotes[btn.dataset.evidence];
+  $("#evidenceRead").innerHTML='<div class="smallcaps">'+e.label+'</div><h3>'+e.title+'</h3><p>'+e.text+'</p><span class="confidence">'+e.confidence+'</span>';
+ }));
+
+ // Executive view and print
+ $("#execToggle").addEventListener("click",()=>{
+  const entering=!document.body.classList.contains("executive");
+  document.body.classList.toggle("executive",entering);
+  $("#execToggle").textContent=entering?"Full view":"Executive view";
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
+ function printPage(){window.print()}
+ if($("#printButton")) $("#printButton").addEventListener("click",printPage);
+ if($("#finalPrint")) $("#finalPrint").addEventListener("click",printPage);
+})();
+</script>
+</body>
+</html>
